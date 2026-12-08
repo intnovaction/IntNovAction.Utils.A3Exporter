@@ -107,7 +107,7 @@ namespace IntNovAction.Utils.A3Exporter.Tests
                 Cuenta = "43042486",
                 DescripcionCuenta = "TRANSPORTES Y EXCAVACIONES REC",
                 TipoFactura = TipoFactura.Ventas,
-                DescripcionApunte = "Factura: 2018/9000. Esta factura contiene una descripción larga, por lo que necesita una línea adicional",
+                DescripcionApunte = "Factura: 2018/9000. Esta factura contiene una\t\r\ndescripción larga, por lo que necesita una línea adicional",
                 Importe = 4867.23M
             };
 
@@ -171,7 +171,7 @@ namespace IntNovAction.Utils.A3Exporter.Tests
                 "50099920180508956601037    Test Nombre cuenta            C2018/9000 MSuplidos de: 2018/9000        01+0000000650.0000.00+0000000000.0000.00+0000000000.0000.00+0000000000.0007S                                                                            N                                                                                                                                                                                                                                                                EN",
                 "50099920180508956101037    Test Nombre cuenta            A2018/9000 MProvisiones de: 2018/9000     01+0000001763.8700.00+0000000000.0000.00+0000000000.0000.00+0000000000.0007S                                                                            N                                                                                                                                                                                                                                                                EN",
                 "50099920180508943001037    Test Nombre cuenta            C2018/9000 URegularizacion de: 2018/9000  01+0000001113.8700.00+0000000000.0000.00+0000000000.0000.00+0000000000.0007S                                                                            N                                                                                                                                                                                                                                                                EN",
-                "500999201805085                                           Factura: 2018/9000. Esta factura contiene una descripcion larga, por lo que necesita una linea adicional                                                                                                                                                                                                                                                                                                                                                          EN"                
+                "500999201805085                                           Factura: 2018/9000. Esta factura contiene una   descripcion larga, por lo que necesita una linea adicional                                                                                                                                                                                                                                                                                                                                                        EN"                
             };
 
             var exporter = new A3Exporter();

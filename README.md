@@ -1,9 +1,22 @@
 # IntNovAction.Utils.A3Exporter
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![NuGet](https://img.shields.io/nuget/v/IntNovAction.A3Exporter.svg)](https://www.nuget.org/packages/IntNovAction.A3Exporter)
+[![Descargas NuGet](https://img.shields.io/nuget/dt/IntNovAction.A3Exporter.svg)](https://www.nuget.org/packages/IntNovAction.A3Exporter)
+[![CI](https://github.com/IntNovAction/IntNovAction.Utils.A3Exporter/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/IntNovAction/IntNovAction.Utils.A3Exporter/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/IntNovAction/IntNovAction.Utils.A3Exporter/blob/master/LICENSE)
 
 Utilidad para extraer las líneas utilizadas en el fichero de A3 para facturas y cuentas de proveedores.
 Actualmente utiliza la V5 del formato de exportación de A3.
 
+## Instalación
+El paquete está publicado en [NuGet](https://www.nuget.org/packages/IntNovAction.A3Exporter):
+
+```bash
+dotnet add package IntNovAction.A3Exporter
+```
+
+La librería tiene como destino .NET Standard 2.0, por lo que puede usarse desde .NET Framework 4.6.1 o superior, .NET Core 2.0 o superior y .NET 5 o posteriores.
+
+## Uso
 ```c#
 var exporter = new A3Exporter();
 var results = exporter.ExportarFactura(factura);
@@ -32,7 +45,7 @@ var linea1 = new LineaFactura
     Fecha = new DateTime(2017, 4, 26),
     Cuenta = "705100020000",
     DescripcionCuenta = "SERVICIOS JURIDICOS TEST",
-    TipoImporte = TipoImporte.Cargo,
+    TipoImporte = TipoImporteFactura.Cargo,
     DescripcionApunte = "(HN)Factura: 2017/1002",
     BaseImponible = 4022.5M,
     PorcentajeIVA = 21,
@@ -68,3 +81,16 @@ var cuentaProveedor = new CuentaProveedor
 var exporter = new A3Exporter();
 var strResult = exporter.ExportarCuentaProveedor(cuentaProveedor);            
 ```
+
+## Contribuir
+Las contribuciones son bienvenidas. Abre un *issue* para comentar el error o la mejora, o envía directamente un *pull request* contra la rama `master`. Antes de enviarlo, comprueba que la solución compila y que todos los tests pasan:
+
+```bash
+dotnet build
+dotnet test
+```
+
+## Licencia
+Copyright (c) 2017-2026 IntNovAction Global Systems SRL.
+
+Este proyecto se distribuye bajo la licencia MIT. Consulta el fichero [LICENSE](https://github.com/IntNovAction/IntNovAction.Utils.A3Exporter/blob/master/LICENSE) para más detalles.

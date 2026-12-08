@@ -22,7 +22,7 @@ namespace IntNovAction.Utils.A3Exporter.Helpers
 
         internal string WriteLine<T>(T data) where T : A3ModelBase
         {
-            var result = string.Empty;
+     
 
             var typeName = data.GetType().Name;
 
@@ -40,7 +40,7 @@ namespace IntNovAction.Utils.A3Exporter.Helpers
                 property.CopyToBuffer(data, buffer);
             }
 
-            result = ASCIIEncoding.ASCII.GetString(buffer);
+            var result = ASCIIEncoding.ASCII.GetString(buffer);
             return result;
         }
 

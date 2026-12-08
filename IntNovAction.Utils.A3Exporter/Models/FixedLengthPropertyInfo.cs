@@ -25,6 +25,10 @@ namespace IntNovAction.Utils.A3Exporter.Models
             var value = this.PropertyInfo.GetValue(data);
             var strValue = this.StringValueFunction(value, this.FixedLengthInfo.FormatType);
 
+            strValue = strValue.Replace("\r", " ")
+                .Replace("\n", " ")
+                .Replace("\t", " ");
+
             if (this.FixedLengthInfo.Length < strValue.Length)
             {
                 strValue = strValue.Substring(0, this.FixedLengthInfo.Length);
